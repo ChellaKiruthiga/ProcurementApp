@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/Procurement.Api/Procurement.Api.csproj" />
     <Project Path="src/Procurement.Domain/Procurement.Domain.csproj" />
+    <Project Path="src/Procurement.Infrastructure/Procurement.Infrastructure.csproj" />
   </Folder>
 </Solution>
