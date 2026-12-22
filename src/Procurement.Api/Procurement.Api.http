@@ -1,0 +1,11 @@
+@Procurement.Api_HostAddress = http://localhost:5128
+
+GET {{Procurement.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Procurement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
