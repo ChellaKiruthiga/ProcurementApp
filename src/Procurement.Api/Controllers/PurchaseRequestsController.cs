@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Procurement.Api.Contracts;
 using Procurement.Domain;
 using Procurement.Infrastructure;
+using System.ComponentModel.DataAnnotations;
 
 namespace Procurement.Api.Controllers;
 
@@ -76,8 +77,38 @@ public class PurchaseRequestsController(ProcurementDbContext db) : ControllerBas
         return ToResponse(request);
     }
 
+    [HttpGet]
+    public async Task<ActionResult<PagedResult<PurchaseRequestResponse>>> List(
+    RequestStatus? status,
+    [Range(1, 10000)] int page = 1,
+    [Range(1, 100)] int pageSize = 20,
+    CancellationToken ct = default)
+    {
+        var query = db.PurchaseRequests.AsNoTracking();
+
+        // 1. If status is not null, keep only requests with that status
+        if (status is not null)
+            query = query.Where(r => r.Status == status);
+
+        var totalCount = await query.CountAsync(ct);
+
+        var items = await query
+            // 2. Order by Id, newest first
+            .OrderByDescending(r => r.Id)
+            // 3. Skip the earlier pages
+            .Skip((page - 1) * pageSize)
+            // 4. Take one page
+            .Take(pageSize)
+            .Select(r => new PurchaseRequestResponse(
+                r.Id, r.Title, r.RequestedBy, r.Status.ToString(),
+                r.LineItems.Sum(i => i.Quantity * i.UnitPrice)))
+            .ToListAsync(ct);
+
+        return new PagedResult<PurchaseRequestResponse>(items, page, pageSize, totalCount);
+    }
+
     private static PurchaseRequestResponse ToResponse(PurchaseRequest r) =>
-        new(r.Id, r.Title, r.RequestedBy, r.Status.ToString(), r.Total);
+      new(r.Id, r.Title, r.RequestedBy, r.Status.ToString(), r.Total);
 
     private Task<PurchaseRequest?> LoadAsync(int id, CancellationToken ct) =>
 db.PurchaseRequests

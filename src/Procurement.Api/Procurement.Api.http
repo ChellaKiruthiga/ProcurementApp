@@ -38,3 +38,21 @@ POST {{host}}/api/purchase-requests/2/reject
 Content-Type: application/json
 
 { "approver": "maria", "reason": "Over budget" }
+
+### List approved requests
+GET {{host}}/api/purchase-requests?status=Approved&page=1&pageSize=10
+
+### Second page, one per page (expect 200)
+GET {{host}}/api/purchase-requests?page=2&pageSize=1
+
+### Page size too big (expect 400)
+GET {{host}}/api/purchase-requests?pageSize=500
+
+### List submitted requests
+GET {{host}}/api/purchase-requests?status=Submitted&page=1&pageSize=10
+
+### List rejected requests
+GET {{host}}/api/purchase-requests?status=Rejected&page=1&pageSize=10
+
+### List all requests
+GET {{host}}/api/purchase-requests?page=1&pageSize=10 

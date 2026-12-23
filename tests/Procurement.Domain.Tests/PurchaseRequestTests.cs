@@ -36,7 +36,7 @@ public class PurchaseRequestTests
     {
         var request = CreateSubmitted();
 
-        Assert.Throws<DomainException>(() => request.Approve("chella"));
+        Assert.Throws<DomainException>(() => request.Approve("Chella"));
         Assert.Equal(RequestStatus.Submitted, request.Status);
     }
 
