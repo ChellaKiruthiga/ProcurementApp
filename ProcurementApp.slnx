@@ -4,4 +4,7 @@
     <Project Path="src/Procurement.Domain/Procurement.Domain.csproj" />
     <Project Path="src/Procurement.Infrastructure/Procurement.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Procurement.Domain.Tests/Procurement.Domain.Tests.csproj" />
+  </Folder>
 </Solution>
