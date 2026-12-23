@@ -14,3 +14,6 @@ public record CreatePurchaseRequestDto(
 
 public record PurchaseRequestResponse(
     int Id, string Title, string RequestedBy, string Status, decimal Total);
+
+public record ApproveDto([Required] string Approver);
+public record RejectDto([Required] string Approver, [Required, MaxLength(500)] string Reason);

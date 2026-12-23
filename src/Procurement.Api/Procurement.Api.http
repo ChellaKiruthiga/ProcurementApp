@@ -17,3 +17,21 @@ GET {{host}}/api/purchase-requests/1
 
 ### Submit it
 POST {{host}}/api/purchase-requests/1/submit
+
+### Approve your own request (expect 409)
+POST {{host}}/api/purchase-requests/1/approve
+Content-Type: application/json
+
+{ "approver": "Chella" }
+
+### Approve as someone else (expect 200)
+POST {{host}}/api/purchase-requests/1/approve
+Content-Type: application/json
+
+{ "approver": "maria" }
+
+### Reject as someone else (expect )
+POST {{host}}/api/purchase-requests/2/reject
+Content-Type: application/json
+
+{ "approver": "maria", "reason": "Over budget" }
