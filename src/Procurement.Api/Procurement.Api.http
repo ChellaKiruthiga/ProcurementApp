@@ -1,11 +1,19 @@
-@Procurement.Api_HostAddress = http://localhost:5128
+@host = http://localhost:5128
 
-GET {{Procurement.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
+### Create a request
+POST {{host}}/api/purchase-requests
+Content-Type: application/json
 
-###
+{
+  "title": "New laptops",
+  "requestedBy": "chella",
+  "lineItems": [
+    { "description": "Laptop", "quantity": 2, "unitPrice": 1200.50 }
+  ]
+}
 
-GET {{Procurement.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Get it
+GET {{host}}/api/purchase-requests/1
 
-###
+### Submit it
+POST {{host}}/api/purchase-requests/1/submit

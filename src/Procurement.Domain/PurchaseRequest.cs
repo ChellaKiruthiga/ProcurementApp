@@ -26,16 +26,17 @@ public class PurchaseRequest(string title, string requestedBy)
     public void Submit()
     {
         if (Status != RequestStatus.Draft)
-            throw new InvalidOperationException("Only a draft can be submitted.");
+            //throw new InvalidOperationException("Only a draft can be submitted.");
+            throw new DomainException("Only a draft can be submitted.");
         if (_lineItems.Count == 0)
-            throw new InvalidOperationException("Add at least one line item.");
+            throw new DomainException("Add at least one line item.");
         Status = RequestStatus.Submitted;
     }
 
     public void AddLineItem(string description, int quantity, decimal unitPrice)
     {
         if (Status != RequestStatus.Draft)
-            throw new InvalidOperationException("Items can only be added to a draft.");
+            throw new DomainException("Items can only be added to a draft.");
         if (quantity <= 0)
             throw new ArgumentException("Quantity must be above 0.");
         if (unitPrice < 0)
@@ -46,8 +47,8 @@ public class PurchaseRequest(string title, string requestedBy)
 
     public void Approve(string approver)
     {
-        // 1. If Status is not Submitted, throw InvalidOperationException    
-        // 2. If approver is the same as RequestedBy, throw InvalidOperationException
+        // 1. If Status is not Submitted, throw DomainException    
+        // 2. If approver is the same as RequestedBy, throw DomainException
         EnsureCanBeDecidedBy(approver);
 
         // 3. Set Status to Approved
@@ -71,8 +72,8 @@ public class PurchaseRequest(string title, string requestedBy)
     private void EnsureCanBeDecidedBy(string approver)
     {
         if (Status != RequestStatus.Submitted)
-            throw new InvalidOperationException("Only submitted requests can be approved or rejected.");
+            throw new DomainException("Only submitted requests can be approved or rejected.");
         if (string.Equals(approver, RequestedBy, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("You cannot approve or reject your own request.");
+            throw new DomainException("You cannot approve or reject your own request.");
     }
 }
