@@ -30,7 +30,7 @@ export function RequestList() {
             <td>{r.title}</td>
             <td>{r.requestedBy}</td>
             <td>{r.status}</td>
-            <td>{r.total.toFixed(2)}</td>         
+            <td>{r.total.toFixed(2)}</td>c        
           </tr>
         ))}
       </tbody>

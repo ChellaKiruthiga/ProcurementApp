@@ -12,3 +12,9 @@ export interface PagedResult<T> {
   pageSize: number
   totalCount: number
 }
+
+export interface CreatePurchaseRequest {
+  title: string
+  requestedBy: string
+  lineItems: { description: string; quantity: number; unitPrice: number }[]
+}
